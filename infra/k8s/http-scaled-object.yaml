@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: thirsty-sagar-348d29e967-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-2-backstractelb-e6fab7-coll-b97177d292cb424cbc62c58470c7fd00/ # e.g. /infallible-naveen-... thirsty-sagar-348d29e967/
+  scaleTargetRef:
+    name: thirsty-sagar-348d29e967-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: thirsty-sagar-348d29e967-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m

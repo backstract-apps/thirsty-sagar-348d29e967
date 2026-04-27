@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: thirsty-sagar-348d29e967-srv
+  namespace: apps-release
+spec:
+  selector:
+    app: thirsty-sagar-348d29e967
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP
